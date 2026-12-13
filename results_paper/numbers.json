@@ -1,0 +1,17 @@
+{
+  "icc": {
+    "pipeline": "HO",
+    "n_candidates_multi_rated": 2000,
+    "mean_raters_per_candidate": 2.0,
+    "ICC1_single_rater": 0.5631469739293842,
+    "ICC1k_average_rater": 0.7205297816797931
+  },
+  "band_share": {
+    "mid": 0.3815,
+    "high": 0.349,
+    "low": 0.2695
+  },
+  "primary_seed": 20261,
+  "n_rep": 50,
+  "grid_reps": 8
+}

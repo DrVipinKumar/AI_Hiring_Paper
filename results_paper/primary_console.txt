@@ -1,0 +1,69 @@
+DATA QUALITY REPORT
+============================================================
+Rows: 16000 | Unique candidates: 2000
+Pipelines found: ['AO', 'AO_NoText', 'HAC', 'HAC_AlwaysShow', 'HAC_NoConsult', 'HAC_NoIndep', 'HO', 'RAND']
+Base rate of good hires (quality_label=1): 0.400
+Group sizes for 'gender': {'M': 1156, 'F': 844}
+Group sizes for 'region': {'Metro': 1105, 'Non-metro': 895}
+Candidates per pipeline: {'AO': 2000, 'AO_NoText': 2000, 'HAC': 2000, 'HAC_AlwaysShow': 2000, 'HAC_NoConsult': 2000, 'HAC_NoIndep': 2000, 'HO': 2000, 'RAND': 2000}
+[INFO] Optional column 'role_family' absent -> related analyses skipped
+
+=== TABLE 1 ===
+       pipeline  n_candidates    F1  precision  recall  accuracy  selection_rate   AUC  AUC_lo  AUC_hi  validity_r  validity_lo  validity_hi  validity_p  hires  good_hires  false_hires  utility_U  utility_per_100  precision_of_hires  mean_perf_of_hired  reviewer_min_per_candidate  reviewer_min_sd  cost_per_candidate  total_cost  cost_per_hire  cost_per_good_hire  time_saving_vs_ref_pct  cost_per_hire_relative_to_ref  share_of_ao_saving_retained
+            HO          2000 0.577      0.583   0.571     0.665           0.392 0.693   0.669   0.716       0.391        0.353        0.427       0.000    784         457          327      -33.5           -1.675               0.583               0.418                      30.677            5.404              15.339   30677.331         39.129              67.128                   0.000                          1.000                        0.000
+            AO          2000 0.516      0.601   0.452     0.661           0.301 0.697   0.674   0.720       0.397        0.360        0.434       0.000    602         362          240        2.0            0.100               0.601               0.479                       0.000            0.000               0.020      40.000          0.066               0.110                 100.000                          0.002                        1.000
+           HAC          2000 0.565      0.596   0.538     0.669           0.361 0.706   0.683   0.729       0.413        0.376        0.448       0.000    722         430          292       -8.0           -0.400               0.596               0.450                      13.099           10.266               6.570   13139.479         18.199              30.557                  57.299                          0.465                        0.573
+     AO_NoText          2000 0.476      0.581   0.404     0.645           0.278 0.674   0.650   0.698       0.352        0.313        0.390       0.000    556         323          233      -26.5           -1.325               0.581               0.430                       0.000            0.000               0.020      40.000          0.072               0.124                 100.000                          0.002                        1.000
+HAC_AlwaysShow          2000 0.549      0.598   0.507     0.666           0.340 0.707   0.684   0.730       0.421        0.385        0.457       0.000    679         406          273       -3.5           -0.175               0.598               0.476                       2.226            0.669               1.133    2265.656          3.337               5.580                  92.745                          0.085                        0.927
+ HAC_NoConsult          2000 0.548      0.581   0.518     0.658           0.356 0.703   0.680   0.726       0.408        0.371        0.444       0.000    712         414          298      -33.0           -1.650               0.581               0.438                       9.378            5.949               4.709    9417.590         13.227              22.748                  69.432                          0.338                        0.694
+   HAC_NoIndep          2000 0.566      0.612   0.526     0.677           0.344 0.707   0.684   0.730       0.417        0.381        0.453       0.000    688         421          267       20.5            1.025               0.612               0.491                       9.011           11.361               4.525    9050.836         13.155              21.498                  70.627                          0.336                        0.706
+          RAND          2000 0.446      0.439   0.454     0.550           0.414 0.504   0.478   0.530       0.003       -0.041        0.047       0.889    827         363          464     -333.0          -16.650               0.439               0.076                       0.000            0.000               0.000       0.000          0.000               0.000                 100.000                          0.000                        1.000
+
+=== PAIRWISE TESTS ===
+ comparison  n_shared    dAUC  DeLong_Z  DeLong_p  d_validity  Williams_t  Williams_p  Cohens_q  McNemar_a_only_correct  McNemar_b_only_correct  McNemar_p  DeLong_p_holm  Williams_p_holm  McNemar_p_holm
+  HO vs AO      2000 -0.0045   -0.4246    0.6711     -0.0069     -0.4052      0.6854   -0.0081                     258                     250     0.7562         0.6711           0.6854             1.0
+ HO vs HAC      2000 -0.0133   -2.4987    0.0125     -0.0220     -2.5843      0.0098   -0.0263                      94                     102     0.6172         0.0374           0.0295             1.0
+ AO vs HAC      2000 -0.0088   -1.1665    0.2434     -0.0152     -1.2546      0.2098   -0.0182                     194                     210     0.4555         0.4868           0.4195             1.0
+
+=== FAIRNESS ===
+       pipeline attribute metric   gap  ci_lo  ci_hi ci_method
+            HO    gender    DPD 0.057  0.015  0.099       BCa
+            HO    gender    EOD 0.043  0.002  0.112       BCa
+            HO    region    DPD 0.107  0.066  0.148       BCa
+            HO    region    EOD 0.076  0.012  0.144       BCa
+            AO    gender    DPD 0.060  0.019  0.098       BCa
+            AO    gender    EOD 0.044  0.002  0.115       BCa
+            AO    region    DPD 0.053  0.010  0.091       BCa
+            AO    region    EOD 0.078  0.009  0.148       BCa
+           HAC    gender    DPD 0.065  0.023  0.107       BCa
+           HAC    gender    EOD 0.053  0.003  0.123       BCa
+           HAC    region    DPD 0.091  0.047  0.132       BCa
+           HAC    region    EOD 0.067  0.006  0.135       BCa
+     AO_NoText    gender    DPD 0.026  0.001  0.061       BCa
+     AO_NoText    gender    EOD 0.002  0.000  0.004       BCa
+     AO_NoText    region    DPD 0.000  0.000  0.000       BCa
+     AO_NoText    region    EOD 0.009  0.000  0.030       BCa
+HAC_AlwaysShow    gender    DPD 0.058  0.018  0.098       BCa
+HAC_AlwaysShow    gender    EOD 0.049  0.003  0.123       BCa
+HAC_AlwaysShow    region    DPD 0.087  0.046  0.128       BCa
+HAC_AlwaysShow    region    EOD 0.079  0.009  0.148       BCa
+ HAC_NoConsult    gender    DPD 0.058  0.016  0.098       BCa
+ HAC_NoConsult    gender    EOD 0.050  0.002  0.122       BCa
+ HAC_NoConsult    region    DPD 0.090  0.047  0.133       BCa
+ HAC_NoConsult    region    EOD 0.067  0.006  0.135       BCa
+   HAC_NoIndep    gender    DPD 0.064  0.023  0.105       BCa
+   HAC_NoIndep    gender    EOD 0.039  0.002  0.108       BCa
+   HAC_NoIndep    region    DPD 0.087  0.045  0.128       BCa
+   HAC_NoIndep    region    EOD 0.072  0.007  0.141       BCa
+          RAND    gender    DPD 0.002  0.000  0.005       BCa
+          RAND    gender    EOD 0.011  0.000  0.036       BCa
+          RAND    region    DPD 0.012  0.000  0.040       BCa
+          RAND    region    EOD 0.024  0.001  0.083       BCa
+
+=== HAC BANDS ===
+ band   n  override_rate  final_accuracy  ai_accuracy  mean_value_added  overrides_that_helped  overrides_that_harmed  net_accuracy_gain_human_vs_ai
+ low 539          0.440           0.583        0.525             0.058                    134                    103                          0.058
+ mid 763          0.218           0.637        0.658            -0.021                     75                     91                         -0.021
+high 698          0.001           0.771        0.769             0.001                      1                      0                          0.001
+
+All outputs written to: /home/claude/hiring_analysis/results_paper/primary

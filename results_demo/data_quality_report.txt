@@ -1,0 +1,8 @@
+DATA QUALITY REPORT
+============================================================
+Rows: 1796 | Unique candidates: 400
+Pipelines found: ['AO', 'HAC', 'HO']
+Base rate of good hires (quality_label=1): 0.398
+Group sizes for 'gender': {'M': 236, 'F': 164}
+Group sizes for 'region': {'Metro': 232, 'Non-metro': 168}
+Candidates per pipeline: {'AO': 400, 'HAC': 400, 'HO': 400}

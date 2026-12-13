@@ -1,0 +1,5 @@
+hypothesis,verdict,evidence
+H1,Partially supported,"AUC 0.693/0.697/0.706 (HO/AO/HAC); Holm p HAC-vs-AO=0.487, HAC-vs-HO=0.037"
+H2,Partially supported,AO largest gap in 1/4 attribute-metric cells; HAC < AO in 1/4. gender/DPD: largest=HAC; gender/EOD: largest=HAC; region/DPD: largest=HO; region/EOD: largest=AO
+H3,Supported,HAC retains 57.3% of the reviewer-time saving that AO achieves over HO
+H4,Not supported,"low-minus-high difference in mean value added = +0.056 (SE 0.033, p = 0.093); mean value added in the high band = +0.001"

@@ -1,0 +1,9 @@
+DATA QUALITY REPORT
+============================================================
+Rows: 16000 | Unique candidates: 2000
+Pipelines found: ['AO', 'AO_NoText', 'HAC', 'HAC_AlwaysShow', 'HAC_NoConsult', 'HAC_NoIndep', 'HO', 'RAND']
+Base rate of good hires (quality_label=1): 0.400
+Group sizes for 'gender': {'M': 1156, 'F': 844}
+Group sizes for 'region': {'Metro': 1105, 'Non-metro': 895}
+Candidates per pipeline: {'AO': 2000, 'AO_NoText': 2000, 'HAC': 2000, 'HAC_AlwaysShow': 2000, 'HAC_NoConsult': 2000, 'HAC_NoIndep': 2000, 'HO': 2000, 'RAND': 2000}
+[INFO] Optional column 'role_family' absent -> related analyses skipped
